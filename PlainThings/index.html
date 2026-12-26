@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Plain Things: the text buffer for some of us</title>
+  <meta name="description" content="Plain Things is a free, open source text buffer for Mac and iPad. Open text files, keep buffers, sync them through iCloud Drive if you want to, and ask for AI help when you need it." />
+  <meta property="og:title" content="Plain Things" />
+  <meta property="og:description" content="The text buffer for some of us. Free and open source, for Mac and iPad." />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="stylesheet" href="colors_and_type.css" />
+  <link rel="stylesheet" href="site.css" />
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="#top"><img src="assets/icon.png" alt="" width="26" height="26" />Plain Things</a>
+    <a class="source" href="https://github.com/smbrownai/PlainThings">Source</a>
+    <a class="btn btn-main btn-small" href="#install">Install</a>
+  </div>
+  <nav class="tabs" aria-label="Sections">
+    <div class="wrap">
+      <a href="#what">what-it-does.md</a>
+      <a href="#scratch">scratch.txt</a>
+      <a href="#types">file-types.csv</a>
+      <a href="#ipad">ipad.txt</a>
+      <a href="#ai">assistant.json</a>
+      <a href="#not">expectations.diff</a>
+      <a href="#install">install.sh</a>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="buf">
+        <h1><span class="ln">The text buffer</span> <span class="ln">for some of us.<i class="caret" aria-hidden="true"></i></span></h1>
+        <p class="lede ln">Plain Things is a place to put text. Open a file, paste a paragraph, keep a list. It stays where you left it until you want it again. If that sounds like enough, you may be one of us.</p>
+        <div class="cta ln">
+          <a class="btn btn-main" href="#install">Install the Mac beta</a>
+          <a class="btn" href="https://github.com/smbrownai/PlainThings">Read the source</a>
+        </div>
+        <p class="note ln">Free and open source. For macOS 27 and iPadOS 27.</p>
+      </div>
+      <figure class="shot">
+        <img id="macshot" src="assets/mac-light.jpg" width="1800" height="1224" alt="The Plain Things window on a Mac, with a sidebar of six buffers, four pinned buffers along the top, and one open in the editor." />
+        <figcaption>
+          <label for="theme">These are the app’s own themes. Try one:</label>
+          <select id="theme">
+            <option value="system">System</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+            <option value="novel">Novel</option>
+            <option value="man">Man Page</option>
+            <option value="homebrew">Homebrew</option>
+            <option value="pro">Pro</option>
+            <option value="ocean">Ocean</option>
+            <option value="sands">Red Sands</option>
+            <option value="grass">Grass</option>
+          </select>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="what" class="file">
+    <div class="wrap">
+      <div class="bar"><b>what-it-does.md</b><span>Markdown</span></div>
+      <div class="buf">
+        <h2 class="ln"><span class="mark"># </span>What it does</h2>
+        <div class="cols">
+          <div>
+            <h3 class="ln"><span class="mark">## </span>Opens text</h3>
+            <p class="ln">Open files with ⌘O or drop them on the window. Each one becomes a new buffer, and the original file is left alone. Word, PDF and RTF files come in as plain text.</p>
+          </div>
+          <div>
+            <h3 class="ln"><span class="mark">## </span>Keeps buffers</h3>
+            <p class="ln">A buffer is text you don’t have to file. It saves itself. Pin the ones you use to the top, tag the rest, and filter the list when it gets long.</p>
+          </div>
+          <div>
+            <h3 class="ln"><span class="mark">## </span>Stays local</h3>
+            <p class="ln">Your library lives on your device and works offline. There is no Plain Things account. You can encrypt the library, and export any buffer as a text file.</p>
+          </div>
+          <div>
+            <h3 class="ln"><span class="mark">## </span>Comes when called</h3>
+            <p class="ln">On the Mac, <kbd>Control</kbd> <kbd>Option</kbd> <kbd>Space</kbd> shows the window from anywhere. Press it again and the window goes away.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="scratch" class="file">
+    <div class="wrap">
+      <div class="bar"><b>scratch.txt</b><span id="scratchcount">Plain Text</span></div>
+      <label class="say" for="pad">Here is a buffer. Type in it, close the page, and come back. The text stays in this browser and isn’t sent anywhere.</label>
+      <textarea id="pad" rows="7" spellcheck="false">Things that belong in a buffer:
+  - half of an idea
+  - the address you need for ten minutes
+  - a list
+  - the other list
+</textarea>
+    </div>
+  </section>
+
+  <section id="types" class="file">
+    <div class="wrap">
+      <div class="bar"><b>file-types.csv</b>
+        <span class="seg" role="group" aria-label="View">
+          <button type="button" id="v-table" aria-pressed="true">Table</button><button type="button" id="v-csv" aria-pressed="false">Source</button>
+        </span>
+      </div>
+      <h2>Basic files, mostly</h2>
+      <p class="say">If it is made of characters, it will probably open. The language is chosen from the file extension, and you can change it.</p>
+      <div class="scroll" id="typetable"></div>
+      <pre class="code" id="typecsv" hidden tabindex="0" aria-label="File types as CSV"></pre>
+    </div>
+  </section>
+
+  <section id="ipad" class="file">
+    <div class="wrap pair">
+      <div>
+        <div class="bar"><b>ipad.txt</b><span>Plain Text</span></div>
+        <div class="buf">
+          <h2 class="ln">The same buffers on an iPad</h2>
+          <p class="ln">The Mac and iPad apps each keep their own library, so either one works alone. Turn on sync and your buffers, pins and pin order travel between them through a folder you choose in iCloud Drive.</p>
+          <p class="ln">Sync is off until you set it up. Buffers are encrypted before they reach the folder, with a key that you keep.</p>
+          <p class="ln">If you edit the same buffer in both places, neither version is thrown out. The second is saved beside the first as a conflict copy.</p>
+          <p class="ln">The iPad app isn’t in the App Store. For now, you <a href="#install">build it yourself</a> with Xcode.</p>
+        </div>
+      </div>
+      <img class="ipad" src="assets/ipad.jpg" width="1042" height="1500" loading="lazy" alt="Plain Things on an iPad, showing the same sample buffers in the sidebar and a Markdown list open in the editor." />
+    </div>
+  </section>
+
+  <section id="ai" class="file">
+    <div class="wrap pair even">
+      <div>
+        <div class="bar"><b>assistant.txt</b><span>Plain Text</span></div>
+        <div class="buf">
+          <h2 class="ln">Some help, if you ask</h2>
+          <p class="ln">There is an AI panel beside the editor. Ask it to rewrite, summarize or explain something, or just ask it a question. You choose whether it sees a selection, a block, the whole buffer or nothing.</p>
+          <p class="ln">Answers stay in the panel. Copy one, insert it, or put it in a new buffer. Your text changes only when you say so.</p>
+          <p class="ln">Apple’s on-device model needs no key and sends nothing out. The others use your own API key, and the provider may charge you.</p>
+        </div>
+      </div>
+      <div>
+        <div class="bar"><b>assistant.json</b><span>JSON</span></div>
+        <pre class="code numbered" tabindex="0" aria-label="AI options as JSON"><code><span>{</span>
+<span>  <i class="h">"required"</i>: <i class="k">false</i>,</span>
+<span>  <i class="h">"edits_without_asking"</i>: <i class="k">false</i>,</span>
+<span>  <i class="h">"on_device"</i>: [</span>
+<span>    <i class="s">"Apple"</i></span>
+<span>  ],</span>
+<span>  <i class="h">"with_your_key"</i>: [</span>
+<span>    <i class="s">"Claude"</i>,</span>
+<span>    <i class="s">"OpenAI"</i>,</span>
+<span>    <i class="s">"Gemini"</i>,</span>
+<span>    <i class="s">"Grok"</i></span>
+<span>  ],</span>
+<span>  <i class="h">"experimental"</i>: [</span>
+<span>    <i class="s">"ChatGPT plan sign-in"</i></span>
+<span>  ]</span>
+<span>}</span></code></pre>
+      </div>
+    </div>
+  </section>
+
+  <section id="not" class="file">
+    <div class="wrap">
+      <div class="bar"><b>expectations.diff</b><span>Diff/Patch</span></div>
+      <h2>It doesn’t do a lot</h2>
+      <p class="say">There are many powerful editors. This one is for the text that never needed one.</p>
+      <div class="diff">
+        <p class="del">A development environment</p>
+        <p class="add">Syntax coloring, line numbers, find and replace</p>
+        <p class="del">A knowledge system with a method</p>
+        <p class="add">A list of buffers, and tags if you want them</p>
+        <p class="del">Rich text, page layout, fonts for every mood</p>
+        <p class="add">One monospaced font at a time, in a size you like</p>
+        <p class="del">Real-time collaboration</p>
+        <p class="add">You, and possibly your iPad</p>
+        <p class="del">A subscription</p>
+        <p class="add">Free, with the source code</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="install" class="file">
+    <div class="wrap">
+      <div class="bar"><b>install.sh</b><span>Shell</span></div>
+      <h2>Install</h2>
+      <p class="say">Plain Things is in beta. Keep a copy of anything you’d hate to lose.</p>
+      <div class="pair even top-align">
+        <div>
+          <h3>On a Mac</h3>
+          <p>You need Apple silicon and macOS 27 or later. With <a href="https://brew.sh">Homebrew</a>:</p>
+          <div class="cmd"><button type="button" class="copy">Copy</button><pre class="code" tabindex="0"><code>brew tap smbrownai/plainthings https://github.com/smbrownai/PlainThings.git
+brew install --cask smbrownai/plainthings/plain-things@beta</code></pre></div>
+          <p>Or download the app and drag it to Applications. It is signed and notarized.</p>
+          <p><a class="btn btn-main" href="https://github.com/smbrownai/PlainThings/releases">Download from GitHub</a></p>
+        </div>
+        <div>
+          <h3>On an iPad</h3>
+          <p>You need iPadOS 27, a Mac with Xcode 27, and your own Apple signing setup. Get the source:</p>
+          <div class="cmd"><button type="button" class="copy">Copy</button><pre class="code" tabindex="0"><code>git clone https://github.com/smbrownai/PlainThings.git
+open PlainThings/iPad/PlainThingsPad.xcodeproj</code></pre></div>
+          <p>Choose the PlainThingsPad scheme and your iPad, then press ⌘R. The <a href="https://github.com/smbrownai/PlainThings/blob/main/iPad/README.md">iPad guide</a> has the details.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="questions" class="file">
+    <div class="wrap">
+      <h2>Questions</h2>
+      <details><summary>What does it cost?</summary><p>Nothing right now. The code is under the MIT License, so you can read it, change it and build it yourself. If you use an AI provider with your own key, that provider may charge you.</p></details>
+      <details><summary>Where is my text?</summary><p>On your device. On a Mac it’s in <code>~/Library/Application Support/PlainThings</code>. It goes elsewhere only if you turn on sync, send text to an AI provider, transfer a buffer to GitHub or export it.</p></details>
+      <details><summary>Does editing a buffer change the file I opened?</summary><p>No. Opening a file copies its text into a buffer. Export the buffer when you want a file again.</p></details>
+      <details><summary>What if I lose my sync key or recovery key?</summary><p>Nobody can look it up for you. With a lost sync key, you can set up a new folder from the libraries on your devices. An encrypted library may be unrecoverable without its recovery key, so keep that somewhere safe.</p></details>
+      <details><summary>Is there a version for Windows, or for older Macs?</summary><p>No. It is a native Swift app for macOS 27 and iPadOS 27.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <p>© 2026 Shawn M. Brown. MIT License.</p>
+    <a href="https://github.com/smbrownai/PlainThings">Source</a>
+    <a href="https://github.com/smbrownai/PlainThings/issues">Report a problem</a>
+    <a href="../SherlockEQ/">SherlockEQ</a>
+    <a href="../file13/">File13</a>
+  </div>
+</footer>
+
+<div class="status" aria-hidden="true"><div class="wrap"><span>Plain Things website</span><span id="count"></span></div></div>
+
+<script src="site.js"></script>
+</body>
+</html>
