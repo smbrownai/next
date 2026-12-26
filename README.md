@@ -9,7 +9,8 @@ This repository powers the main landing page for my AI work. It serves as a cent
 next/
 ├── index.html    # Main landing page
 ├── SherlockEQ/   # SherlockEQ project site
-└── file13/       # File13 project site
+├── file13/       # File13 project site
+└── PlainThings/  # Plain Things project site
 ```
 
 ## Projects
@@ -20,6 +21,7 @@ next/
 |---------|-------------|--------|
 | [SherlockEQ](SherlockEQ/index.html) | macOS per-ear parametric EQ. Taps system audio, splits the chain by ear, and gives you controls to investigate a tinnitus tone, shape an audiogram, and refine sound to taste. No virtual driver. No kernel extension. No paywall. | Active |
 | [File13](file13/index.html) | Inbox triage tool — not an email client. Connects to existing accounts, fetches only headers, never touches a server we own. Local processing. Privacy is the whole point. | Active |
+| [Plain Things](PlainThings/index.html) | The text buffer for some of us. Opens basic text files and keeps buffers on a Mac or iPad, with optional iCloud Drive sync and AI help. Free and open source, in beta. | Active |
 | [BeatCheck Web](https://github.com/smbrownai/beatcheck_web) | A bare-bones, self-hosted RSS reader with a Claude-powered AI pipeline that scores, clusters, and curates news for a single user. Built with FastAPI + HTMX + SQLite. | Active |
 | Foretap | Coming soon. | Archived |
 | Tipease | Coming soon. | Active |
